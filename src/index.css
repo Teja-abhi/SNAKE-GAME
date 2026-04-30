@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --cyan: #00ffff;
+  --magenta: #ff00ff;
+  --f-pixel: 'VT323', monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--cyan);
+  font-family: var(--f-pixel);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+/* CRT Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Glitch Animation */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--cyan);
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+}
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--magenta);
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--cyan);
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(29px, 9999px, 83px, 0); }
+  20% { clip: rect(65px, 9999px, 16px, 0); }
+  40% { clip: rect(2px, 9999px, 98px, 0); }
+  60% { clip: rect(44px, 9999px, 12px, 0); }
+  80% { clip: rect(55px, 9999px, 13px, 0); }
+  100% { clip: rect(98px, 9999px, 34px, 0); }
+}
+
+.box-neon-magenta {
+  border: 1px solid var(--magenta);
+  box-shadow: 0 0 5px var(--magenta), inset 0 0 5px var(--magenta);
+  background: rgba(255, 0, 255, 0.05);
+}
+.box-neon-cyan {
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 5px var(--cyan), inset 0 0 5px var(--cyan);
+  background: rgba(0, 255, 255, 0.05);
+}
+
